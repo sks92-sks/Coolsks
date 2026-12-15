@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coolsks</title>
+<style>
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
+header { border-bottom: 1px solid #000; padding: 16px 20px; }
+header h1 { margin: 0; font-size: 24px; }
+main { padding: 20px; max-width: 800px; }
+input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; border: 1px solid #000; margin-bottom: 16px; }
+ul { list-style: none; padding: 0; margin: 0; border: 1px solid #000; }
+li { padding: 10px 12px; border-bottom: 1px solid #000; }
+li:last-child { border-bottom: none; }
+li a { color: #000; }
+.detail { border: 1px solid #000; padding: 20px; margin-top: 16px; }
+.detail h2 { margin: 0 0 12px; font-size: 20px; }
+.detail p { line-height: 1.5; margin: 0 0 12px; }
+.back { display: inline-block; margin-bottom: 12px; color: #000; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Coolsks</h1>
+</header>
+<main>
+  <div id="index">
+    <input type="text" id="search" placeholder="Search">
+    <ul id="list">
+      <li><a href="#" data-id="0">Internal memo 2026-01</a></li>
+      <li><a href="#" data-id="1">Staff schedule Q2</a></li>
+      <li><a href="#" data-id="2">Project notes draft</a></li>
+      <li><a href="#" data-id="3">Meeting minutes March</a></li>
+      <li><a href="#" data-id="4">Budget summary 2026</a></li>
+    </ul>
+  </div>
+  <div id="detail" class="detail" hidden></div>
+</main>
+<script>
+var ENTRIES = [
+  { title: "Internal memo 2026-01", body: [
+    "This memo outlines the general priorities for the first quarter. Teams are asked to review their current workload and confirm that open items are still on track.",
+    "Scheduling updates will be shared at the start of each week. Please check the shared calendar before planning any external commitments.",
+    "Follow-up items from the last review are listed below for reference. Each owner should confirm status by the end of the month.",
+    "Questions about this memo can be directed to the coordination office."
+  ]},
+  { title: "Staff schedule Q2", body: [
+    "The second-quarter schedule covers standard working hours, rotation days, and coverage requirements for each team.",
+    "Week one begins with the usual planning session. Attendance is expected for all leads.",
+    "Week two includes scheduled reviews and handover notes between shifts.",
+    "Week three is reserved for catch-up time and any adjustments requested during the first two weeks."
+  ]},
+  { title: "Project notes draft", body: [
+    "These notes summarise the current scope of work and the goals agreed in the planning meeting.",
+    "Open questions include timing for the next milestone and which resources are available for the review stage.",
+    "Next steps are to finalise the outline, collect feedback from contributors, and prepare a revised draft.",
+    "Comments are welcome until the draft is marked final."
+  ]},
+  { title: "Meeting minutes March", body: [
+    "Attendees reviewed the agenda and confirmed the items carried over from the previous session.",
+    "Discussion focused on schedule changes, budget checkpoints, and the timeline for the next release.",
+    "Actions were assigned to named owners, with deadlines recorded in the tracking sheet.",
+    "The next meeting will be held at the usual time, with an updated agenda circulated in advance."
+  ]},
+  { title: "Budget summary 2026", body: [
+    "This summary gives an overview of planned spending across the main categories for the year.",
+    "Operating costs remain the largest share, with smaller allocations for equipment and training.",
+    "Variances against the forecast will be reviewed each quarter, and adjustments will be proposed where needed.",
+    "Questions about specific line items should be sent to the finance team."
+  ]}
+];
+
+var index = document.getElementById('index');
+var detail = document.getElementById('detail');
+
+function showDetail(i) {
+  var e = ENTRIES[i];
+  detail.innerHTML = '';
+  var back = document.createElement('a');
+  back.href = '#';
+  back.className = 'back';
+  back.textContent = '< Back to list';
+  back.addEventListener('click', function (ev) { ev.preventDefault(); showList(); });
+  var h = document.createElement('h2');
+  h.textContent = e.title;
+  detail.appendChild(back);
+  detail.appendChild(h);
+  e.body.forEach(function (t) {
+    var p = document.createElement('p');
+    p.textContent = t;
+    detail.appendChild(p);
+  });
+  index.hidden = true;
+  detail.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function showList() {
+  detail.hidden = true;
+  index.hidden = false;
+}
+
+document.querySelectorAll('#list a').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    showDetail(Number(a.getAttribute('data-id')));
+  });
+});
+
+document.getElementById('search').addEventListener('input', function () {
+  var q = this.value.toLowerCase();
+  document.querySelectorAll('#list li').forEach(function (li) {
+    li.style.display = li.textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+  });
+});
+</script>
+</body>
+</html>
